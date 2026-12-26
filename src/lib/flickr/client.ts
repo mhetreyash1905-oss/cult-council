@@ -385,6 +385,17 @@ export async function getLiveCarouselRows(): Promise<{
   }
 
   try {
+    const carouselCacheKey = `carousel:live_mixed:${userId}`;
+    const cachedCarousel = cache.get<{
+      row1?: CarouselPlate[];
+      row2?: CarouselPlate[];
+      row3?: CarouselPlate[];
+      isLive: boolean;
+    }>(carouselCacheKey);
+    if (cachedCarousel) {
+      return cachedCarousel;
+    }
+
     const albumsRes = await getAlbums({ page: 1, per_page: 18 });
     const albums = albumsRes.albums || [];
     if (albums.length === 0) {
@@ -447,12 +458,14 @@ export async function getLiveCarouselRows(): Promise<{
       else liveRow3.push(plate);
     });
 
-    return {
+    const liveResult = {
       row1: liveRow1.length > 0 ? liveRow1 : config.row1Photos,
       row2: liveRow2.length > 0 ? liveRow2 : config.row2Photos,
       row3: liveRow3.length > 0 ? liveRow3 : config.row3Photos,
       isLive: true,
     };
+    cache.set(`carousel:live_mixed:${userId}`, liveResult, 600);
+    return liveResult;
   } catch (err) {
     console.warn("[FlickrClient] Failed to build live AMS carousel rows:", err);
     return {
@@ -603,6 +616,12 @@ export async function getPhotostreamWithFallback(
   // - Otherwise, sample 2-3 photos from each recent available album for visual variety.
   try {
     if (!query.text) {
+      const photostreamCacheKey = `photostream:mixed:${process.env.FLICKR_USER_ID || ""}:${page}:${per_page}`;
+      const cachedStream = cache.get<PhotostreamResult>(photostreamCacheKey);
+      if (cachedStream) {
+        return cachedStream;
+      }
+
       const albumsPerPage = Math.max(8, Math.ceil(per_page / 3));
       const albumsRes = await getAlbums({ page, per_page: albumsPerPage });
       const recentAlbums = albumsRes.albums || [];
@@ -652,12 +671,18 @@ export async function getPhotostreamWithFallback(
         }
 
         if (sampledPhotos.length > 0) {
-          return {
+          const mixedResult: PhotostreamResult = {
             photos: sampledPhotos,
             total: albumsRes.total ? albumsRes.total * 3 : sampledPhotos.length,
             page,
             isLiveFlickr: true,
           };
+          cache.set(
+            `photostream:mixed:${process.env.FLICKR_USER_ID || ""}:${page}:${per_page}`,
+            mixedResult,
+            600
+          );
+          return mixedResult;
         }
       }
     }

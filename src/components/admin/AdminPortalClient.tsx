@@ -41,6 +41,25 @@ import {
 import type { TimelineEvent, CountdownConfig } from "@/lib/adminData";
 import type { CouncilPerson } from "@/lib/councilData";
 
+interface EventProposalItem {
+  _id: string;
+  eventName: string;
+  society: string;
+  category: string;
+  proposedDate: string;
+  alternateDate?: string;
+  venue: string;
+  expectedFootfall?: number;
+  estimatedBudget?: string;
+  eventIdea: string;
+  requirements?: string;
+  organizerName: string;
+  organizerEmail: string;
+  organizerPhone?: string;
+  status: "pending" | "reviewed" | "approved" | "declined";
+  createdAt: string;
+}
+
 export default function AdminPortalClient() {
   // Auth state
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
@@ -48,13 +67,14 @@ export default function AdminPortalClient() {
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
 
-  // Active section tab: 'overview' | 'events' | 'countdown' | 'council'
-  const [activeTab, setActiveTab] = useState<"overview" | "events" | "countdown" | "council">("overview");
+  // Active section tab: 'overview' | 'events' | 'countdown' | 'council' | 'proposals'
+  const [activeTab, setActiveTab] = useState<"overview" | "events" | "countdown" | "council" | "proposals">("overview");
 
   // Data states
   const [events, setEvents] = useState<TimelineEvent[]>([]);
   const [countdown, setCountdown] = useState<CountdownConfig | null>(null);
   const [council, setCouncil] = useState<CouncilPerson[]>([]);
+  const [proposals, setProposals] = useState<EventProposalItem[]>([]);
   const [dataLoading, setDataLoading] = useState(false);
 
   // Search & Filters
@@ -98,10 +118,11 @@ export default function AdminPortalClient() {
   const fetchAllData = useCallback(async () => {
     setDataLoading(true);
     try {
-      const [eventsRes, countdownRes, councilRes] = await Promise.all([
+      const [eventsRes, countdownRes, councilRes, proposalsRes] = await Promise.all([
         fetch("/api/admin/events"),
         fetch("/api/admin/countdown"),
         fetch("/api/admin/council"),
+        fetch("/api/admin/proposals"),
       ]);
 
       if (eventsRes.ok) {
@@ -115,6 +136,10 @@ export default function AdminPortalClient() {
       if (councilRes.ok) {
         const d = await councilRes.json();
         setCouncil(d.members || []);
+      }
+      if (proposalsRes.ok) {
+        const d = await proposalsRes.json();
+        setProposals(d.proposals || []);
       }
     } catch (err) {
       console.error("Failed fetching admin data:", err);
@@ -635,6 +660,18 @@ export default function AdminPortalClient() {
         >
           <Users className="w-3.5 h-3.5" />
           <span>Council Leadership ({council.length})</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab("proposals")}
+          className={`py-3 px-3 sm:px-4 font-mono text-xs uppercase tracking-wider font-semibold border-b-2 transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+            activeTab === "proposals"
+              ? "border-amber-500 text-amber-400 bg-amber-500/5"
+              : "border-transparent text-stone-400 hover:text-stone-200"
+          }`}
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Event Proposals ({proposals.length})</span>
         </button>
 
         <Link
@@ -1259,6 +1296,149 @@ export default function AdminPortalClient() {
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* ==================================================== */}
+        {/* TAB 5: EVENT PROPOSALS REVIEW */}
+        {/* ==================================================== */}
+        {activeTab === "proposals" && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-100">
+                  Submitted Event Proposals
+                </h2>
+                <p className="font-mono text-xs text-stone-400 mt-1">
+                  Ideas submitted from /events/suggest and stored in MongoDB Atlas.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={fetchAllData}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs font-mono text-stone-200 transition-colors cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Refresh</span>
+              </button>
+            </div>
+
+            {proposals.length === 0 ? (
+              <div className="rounded-2xl border border-stone-800 bg-stone-900/70 p-10 text-center space-y-2">
+                <Sparkles className="w-6 h-6 text-amber-400 mx-auto" />
+                <p className="font-serif text-lg text-stone-200">No proposals submitted yet</p>
+                <p className="font-mono text-xs text-stone-400">
+                  Share /events/suggest with students to collect event ideas.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-4">
+                {proposals.map((p) => (
+                  <div
+                    key={p._id}
+                    className="rounded-2xl border border-stone-800 bg-stone-900 p-5 sm:p-6 space-y-4"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-stone-400">
+                          <span className="text-amber-400 font-semibold">{p.society}</span>
+                          <span>•</span>
+                          <span>{p.category}</span>
+                          <span>•</span>
+                          <span>{new Date(p.proposedDate).toLocaleDateString()}</span>
+                        </div>
+                        <h3 className="font-serif text-xl font-bold text-stone-100">
+                          {p.eventName}
+                        </h3>
+                      </div>
+
+                      <span
+                        className={`px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider font-bold ${
+                          p.status === "approved"
+                            ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                            : p.status === "declined"
+                            ? "bg-rose-500/15 text-rose-300 border border-rose-500/30"
+                            : p.status === "reviewed"
+                            ? "bg-sky-500/15 text-sky-300 border border-sky-500/30"
+                            : "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                        }`}
+                      >
+                        {p.status}
+                      </span>
+                    </div>
+
+                    <p className="text-sm text-stone-300 leading-relaxed whitespace-pre-wrap">
+                      {p.eventIdea}
+                    </p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono text-stone-400 border-t border-stone-800 pt-3">
+                      <div>Venue: <span className="text-stone-200">{p.venue}</span></div>
+                      <div>
+                        Proposer: <span className="text-stone-200">{p.organizerName}</span> ({p.organizerEmail})
+                      </div>
+                      <div>
+                        {p.expectedFootfall ? `Est. ${p.expectedFootfall} guests` : "Footfall TBD"}
+                        {p.estimatedBudget ? ` • ${p.estimatedBudget}` : ""}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {(["pending", "reviewed", "approved", "declined"] as const).map((status) => (
+                          <button
+                            key={status}
+                            type="button"
+                            onClick={async () => {
+                              try {
+                                const res = await fetch("/api/admin/proposals", {
+                                  method: "PATCH",
+                                  headers: { "Content-Type": "application/json" },
+                                  body: JSON.stringify({ id: p._id, status }),
+                                });
+                                if (!res.ok) throw new Error();
+                                setProposals((prev) =>
+                                  prev.map((item) => (item._id === p._id ? { ...item, status } : item))
+                                );
+                                showToast(`Marked "${p.eventName}" as ${status}`);
+                              } catch {
+                                showToast("Failed to update proposal status", "error");
+                              }
+                            }}
+                            className={`px-3 py-1 rounded-lg font-mono text-[10px] uppercase tracking-wider border transition-colors cursor-pointer ${
+                              p.status === status
+                                ? "bg-amber-500 text-stone-950 border-amber-500 font-bold"
+                                : "bg-stone-800 text-stone-300 border-stone-700 hover:border-stone-500"
+                            }`}
+                          >
+                            {status}
+                          </button>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const res = await fetch(`/api/admin/proposals?id=${encodeURIComponent(p._id)}`, {
+                              method: "DELETE",
+                            });
+                            if (!res.ok) throw new Error();
+                            setProposals((prev) => prev.filter((item) => item._id !== p._id));
+                            showToast(`Deleted "${p.eventName}"`);
+                          } catch {
+                            showToast("Failed to delete proposal", "error");
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 font-mono text-[10px] uppercase cursor-pointer"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </main>

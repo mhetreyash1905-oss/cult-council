@@ -8,21 +8,42 @@ import {
   resetAdminLoginAttempts,
 } from "@/lib/flickr/adminAuth";
 import { recordAuditAction } from "@/lib/flickr/killSwitch";
+import { getClientInfo } from "@/lib/requestInfo";
+import { connectDB } from "@/lib/db";
+import { AdminAccessLog } from "@/models/AdminAccessLog";
 
-function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0].trim();
+async function persistAccessLog(
+  info: ReturnType<typeof getClientInfo>,
+  action: "LOGIN_SUCCESS" | "LOGIN_FAILED",
+  status: "SUCCESS" | "FAILED",
+  reason?: string
+) {
+  try {
+    await connectDB();
+    await AdminAccessLog.create({
+      ip: info.ip,
+      rawIp: info.rawIp,
+      forwardedFor: info.forwardedFor || undefined,
+      portal: "flickr-control",
+      action,
+      status,
+      userAgent: info.userAgent,
+      deviceSummary: info.deviceSummary,
+      reason,
+    });
+  } catch (err) {
+    console.warn("[AdminAccessLog] Failed to persist log:", err);
   }
-  return req.headers.get("x-real-ip") || "127.0.0.1";
 }
 
 export async function POST(req: NextRequest) {
-  const ip = getClientIp(req);
+  const client = getClientInfo(req);
+  const ip = client.ip;
 
   // 1. Rate limiting for brute-force protection
   const rateLimit = checkAdminLoginRateLimit(ip);
   if (!rateLimit.allowed) {
+    await persistAccessLog(client, "LOGIN_FAILED", "FAILED", "Rate limited");
     return NextResponse.json(
       {
         error: `Too many failed login attempts. Terminal locked for security. Try again in ${rateLimit.retryAfter || 900} seconds.`,
@@ -38,11 +59,12 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { passkey } = body;
 
-    const userAgent = req.headers.get("user-agent") || "Browser Client";
+    const userAgent = client.userAgent;
 
     if (!passkey || typeof passkey !== "string") {
       recordFailedAdminLogin(ip);
-      recordAuditAction("ADMIN_LOGIN_FAILED", "UNKNOWN", `Empty passkey attempted from IP: ${ip}`, ip, userAgent, "FAILED");
+      recordAuditAction("ADMIN_LOGIN_FAILED", "UNKNOWN", `Empty passkey from IP: ${ip} (${client.deviceSummary})`, ip, userAgent, "FAILED");
+      await persistAccessLog(client, "LOGIN_FAILED", "FAILED", "Empty passkey");
       return NextResponse.json({ error: "Passkey is required." }, { status: 400 });
     }
 
@@ -51,7 +73,8 @@ export async function POST(req: NextRequest) {
     if (!isValid) {
       recordFailedAdminLogin(ip);
       const remainingAttempts = rateLimit.remaining - 1;
-      recordAuditAction("ADMIN_LOGIN_FAILED", "UNKNOWN", `Invalid passkey attempted from IP: ${ip} (${remainingAttempts} attempts remaining)`, ip, userAgent, "FAILED");
+      recordAuditAction("ADMIN_LOGIN_FAILED", "UNKNOWN", `Invalid passkey from IP: ${ip} (${client.deviceSummary}, ${remainingAttempts} attempts remaining)`, ip, userAgent, "FAILED");
+      await persistAccessLog(client, "LOGIN_FAILED", "FAILED", "Invalid passkey");
       return NextResponse.json(
         {
           error: "Invalid admin passkey.",
@@ -64,7 +87,8 @@ export async function POST(req: NextRequest) {
     // Success: reset attempts, create secure signed session token
     resetAdminLoginAttempts(ip);
     const token = createAdminSessionToken();
-    recordAuditAction("ADMIN_LOGIN_SUCCESS", "ADMIN", `Authenticated successfully from IP: ${ip}`, ip, userAgent, "SUCCESS");
+    recordAuditAction("ADMIN_LOGIN_SUCCESS", "ADMIN", `Authenticated from IP: ${ip} (${client.deviceSummary})`, ip, userAgent, "SUCCESS");
+    await persistAccessLog(client, "LOGIN_SUCCESS", "SUCCESS");
 
     const res = NextResponse.json(
       {

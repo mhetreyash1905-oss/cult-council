@@ -6,6 +6,8 @@
   --canvas-bg: #FAF8F5;
   --canvas-text: #1C1917;
   --society-accent: #D97706;
+  --font-outfit: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-cormorant: "Cormorant Garamond", ui-serif, Georgia, serif;
 }
 
 @layer base {
