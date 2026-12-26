@@ -78,7 +78,6 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
 
                 {album.isLiveFlickr ? (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     <span>LIVE FLICKR PHOTOSTREAM</span>
                   </span>
                 ) : (

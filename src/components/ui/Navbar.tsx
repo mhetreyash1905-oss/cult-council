@@ -202,7 +202,7 @@ export function Navbar() {
                 : "border-ink text-ink hover:bg-ink hover:text-[#FAF8F5]"
             }`}
           >
-            <span>Effervescence &apos;26</span>
+            <span>Effervescence &apos;27</span>
             <ArrowUpRight className="w-3 h-3" />
           </Link>
         </nav>
@@ -276,7 +276,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center gap-2 w-full text-center py-2.5 bg-ink text-[#FAF8F5] font-semibold rounded-full"
             >
-              <span>EFFERVESCENCE &apos;26 →</span>
+              <span>EFFERVESCENCE &apos;27 →</span>
             </Link>
           </div>
         </div>

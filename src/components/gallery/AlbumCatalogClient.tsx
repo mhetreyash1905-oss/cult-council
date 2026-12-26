@@ -133,7 +133,6 @@ export default function AlbumCatalogClient({
                 : "text-stone-500 hover:text-ink"
             }`}
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Flickr Photostream</span>
             <span className="text-[10px] bg-stone-100 px-2 py-0.5 rounded-full text-stone-600 font-normal">
               {photostreamTotal || initialPhotostream.length} Photos
@@ -209,11 +208,6 @@ export default function AlbumCatalogClient({
               {/* Status & Count */}
               <div className="flex items-center gap-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-stone-200 bg-stone-50 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      isLiveFlickr ? "bg-emerald-500 animate-pulse" : "bg-amber-500"
-                    }`}
-                  />
                   <span>
                     {isLiveFlickr ? "Live Flickr Repository" : "Curated High-Res Archive"}
                   </span>

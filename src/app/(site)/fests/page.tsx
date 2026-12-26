@@ -6,13 +6,15 @@ import { Disc, Calendar, Users, Award, ArrowUpRight, Sparkles, MapPin } from "lu
 export const metadata = {
   title: "Festivals & Pro-Nights | Cultural Council IIIT Allahabad",
   description:
-    "Effervescence and Rangoli cultural fests hosted by IIIT Allahabad. Discover North India's premier annual cultural extravaganza.",
+    "Effervescence — the annual flagship cultural festival hosted by IIIT Allahabad. Featuring Effervescence '27 (Noor-e-Raat) and Effervescence '26 (Rangrez).",
 };
 
 export default async function FestsPage() {
   const fests = await getAllFests();
   const flagshipFest = fests.find((f: any) => f.isCurrentOrNext) || fests[0];
-  const otherFests = fests.filter((f: any) => f.name !== flagshipFest.name);
+  const otherFests = fests.filter(
+    (f: any) => f.name !== flagshipFest.name || f.edition !== flagshipFest.edition
+  );
   const societies = await getAllSocieties();
 
   return (
@@ -36,7 +38,7 @@ export default async function FestsPage() {
         </div>
       </section>
 
-      {/* 2. Flagship Fest Showcase: Effervescence '26 */}
+      {/* 2. Flagship Fest Showcase: Effervescence '27 */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="relative rounded-3xl bg-ink text-canvas overflow-hidden p-8 sm:p-14 lg:p-20 shadow-soft-xl border border-stone-800">
           <div className="relative z-10 max-w-4xl space-y-8">
@@ -77,7 +79,7 @@ export default async function FestsPage() {
 
               <div>
                 <span className="text-stone-400 block uppercase">FOOTFALL</span>
-                <span className="font-serif text-base font-bold text-canvas">15,000+ Attendees</span>
+                <span className="font-serif text-base font-bold text-canvas">25,000+ Attendees</span>
               </div>
 
               <div>
@@ -121,22 +123,22 @@ export default async function FestsPage() {
         </div>
       </section>
 
-      {/* 3. Intra-College Celebration: Rangoli Fest */}
+      {/* 3. Previous Edition: Effervescence '26 (Rangrez) */}
       {otherFests.length > 0 && (
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-stone-300">
           <div className="border-b border-stone-300 pb-3 font-mono text-xs uppercase tracking-widest text-ink-faint mb-10 flex items-center justify-between">
-            <span>INTRA-COLLEGIATE FEST // TRADITIONAL HERITAGE</span>
-            <span>CAMPUS UNITY</span>
+            <span>PREVIOUS EDITION</span>
+            <span>EFFERVESCENCE ARCHIVE</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {otherFests.map((fest: any) => (
               <div
-                key={fest.name}
+                key={`${fest.name}-${fest.edition}`}
                 className="bg-[#F4F1EA] p-8 sm:p-12 rounded-2xl border border-stone-300 space-y-6 shadow-soft"
               >
                 <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-ink-faint border-b border-stone-300/80 pb-3">
-                  <span>ANNUAL HERITAGE FEST</span>
+                  <span>PREVIOUS EDITION</span>
                   <span>{fest.edition}</span>
                 </div>
 
@@ -182,11 +184,7 @@ export default async function FestsPage() {
               href={`/societies/${soc.slug}`}
               className="p-4 rounded-xl bg-[#F4F1EA] border border-stone-300 hover:border-ink transition-colors flex flex-col items-center justify-center gap-1 group"
             >
-              <span
-                className="w-2 h-2 rounded-full mb-1"
-                style={{ backgroundColor: soc.accentColor }}
-              />
-              <span className="font-bold text-ink group-hover:text-stone-700">
+              <span className="text-base sm:text-lg font-bold tracking-tight text-ink group-hover:text-stone-700">
                 {soc.slug.toUpperCase()}
               </span>
               <span className="text-[9px] text-ink-faint truncate w-full">

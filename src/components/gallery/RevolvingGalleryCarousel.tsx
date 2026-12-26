@@ -110,9 +110,11 @@ export default function RevolvingGalleryCarousel({
             <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-ink leading-[1.04]">
               {title}
             </h2>
-            <p className="font-serif italic text-base sm:text-xl text-ink-muted leading-relaxed">
-              {subtitle}
-            </p>
+            {subtitle && (
+              <p className="font-serif italic text-base sm:text-xl text-ink-muted leading-relaxed">
+                {subtitle}
+              </p>
+            )}
           </div>
 
           <div className="flex items-center gap-3 shrink-0 font-mono text-xs uppercase tracking-widest">

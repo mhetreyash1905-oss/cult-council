@@ -53,7 +53,6 @@ export default async function GalleryPage() {
             </div>
 
             <div className="font-mono text-xs text-ink-faint flex flex-col items-start lg:items-end gap-1">
-              <span>Primary NSID: 129074767@N06</span>
               <span>Archive: 217,620+ Photographs • 968 Albums</span>
             </div>
           </div>
@@ -73,11 +72,7 @@ export default async function GalleryPage() {
             : "AMS GALLERY • CURATED SELECTION"
         }
         title="Campus Photo Stream"
-        subtitle={
-          liveCarousel.isLive
-            ? "Three revolving streams of festival pro-nights, dance battles, stage plays, and concerts streamed live via Flickr."
-            : "Three revolving streams of pro-night concerts, arena crowds, dance choreography, and dramatic moments drawn from the curated collection."
-        }
+        subtitle=""
         showCatalogLink={false}
         row1={liveCarousel.row1}
         row2={liveCarousel.row2}

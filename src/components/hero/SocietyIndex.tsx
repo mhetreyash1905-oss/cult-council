@@ -20,8 +20,8 @@ export function SocietyIndex({
   const activeSociety = societies[activeIndex] || societies[0];
 
   // Vertical layout metrics for ladder rungs
-  const itemHeight = 38; // px per rung button
-  const railTopOffset = 19; // center Y of the first rung circle
+  const itemHeight = 32; // px per rung button
+  const railTopOffset = 16; // center Y of the first rung circle
 
   // Clamped continuous progress for rail indicator
   const safeProgress = Math.max(0, Math.min(n - 1, continuousProgress));
@@ -33,19 +33,6 @@ export function SocietyIndex({
       aria-label="Societies Ladder Rail"
       className="hidden md:flex flex-col select-none z-30"
     >
-      {/* Editorial Header Tag */}
-      <div className="flex items-center gap-2 text-[10px] uppercase font-mono tracking-[0.2em] text-ink-faint border-b border-stone-300/80 pb-2 mb-2">
-        <span
-          className="w-1.5 h-1.5 rounded-full transition-colors duration-300"
-          style={{ backgroundColor: activeSociety?.accentColor || "#1C1917" }}
-        />
-        <span>SOCIETIES LADDER</span>
-        <span className="text-stone-400">//</span>
-        <span className="font-semibold text-ink">
-          0{activeIndex + 1}
-        </span>
-      </div>
-
       {/* The Vertical Rail Ladder Track */}
       <div className="relative flex flex-col">
         {/* Continuous Delicate Background Rail Hairline */}
@@ -96,7 +83,7 @@ export function SocietyIndex({
               key={society.slug || idx}
               type="button"
               onClick={() => onSelectIndex(idx)}
-              className="group relative flex items-center gap-3.5 pl-0 pr-3 text-left focus:outline-none rounded-lg transition-colors hover:bg-stone-200/40 cursor-pointer"
+              className="group relative flex items-center gap-2.5 pl-0 pr-2 text-left focus:outline-none rounded-lg transition-colors hover:bg-stone-200/40 cursor-pointer"
               style={{ height: `${itemHeight}px` }}
               aria-label={`Jump to Society 0${idx + 1}: ${society.name}`}
             >
@@ -131,7 +118,7 @@ export function SocietyIndex({
                 </span>
 
                 <span
-                  className={`font-mono text-xs uppercase tracking-widest transition-all duration-200 ${
+                  className={`font-mono text-[11px] uppercase tracking-widest transition-all duration-200 ${
                     isActive
                       ? "font-bold text-ink translate-x-1"
                       : proximity > 0.45

@@ -62,10 +62,6 @@ export default async function SocietyDetailPage({
             {/* Left Column: Metadata Overview & Headline */}
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-ink-muted border-b border-stone-300 pb-2">
-                <span
-                  className="w-2.5 h-2.5 rounded-full"
-                  style={{ backgroundColor: society.accentColor }}
-                />
                 <span>{society.category.toUpperCase()}</span>
                 <span>•</span>
                 <span>EST. {society.stats?.foundedYear || 2004}</span>

@@ -108,7 +108,6 @@ export function FestivalCountdown({ targetDate }: FestivalCountdownProps) {
       <div className="p-4 sm:p-5 rounded-2xl bg-white/90 border border-stone-200/90 shadow-2xs">
         <div className="flex items-center justify-between border-b border-stone-100 pb-2.5 mb-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
             <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-semibold text-amber-900">
               {config.stageEyebrow}
             </span>
@@ -142,7 +141,6 @@ export function FestivalCountdown({ targetDate }: FestivalCountdownProps) {
       {/* Header Bar */}
       <div className="flex items-center justify-between border-b border-stone-100 pb-2.5 mb-3">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-amber-600" />
           <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-semibold text-amber-900">
             {config.stageEyebrow}
           </span>

@@ -385,7 +385,7 @@ export async function getLiveCarouselRows(): Promise<{
   }
 
   try {
-    const albumsRes = await getAlbums({ page: 1, per_page: 8 });
+    const albumsRes = await getAlbums({ page: 1, per_page: 18 });
     const albums = albumsRes.albums || [];
     if (albums.length === 0) {
       return {
@@ -396,45 +396,56 @@ export async function getLiveCarouselRows(): Promise<{
       };
     }
 
-    const a1 = albums[0]?.id;
-    const a2 = albums[1]?.id;
-    const a3 = albums[2]?.id;
+    // Fetch 2 photos from each recent album in parallel for maximum visual variety
+    const albumResults = await Promise.allSettled(
+      albums.map((album) =>
+        getAlbumPhotos(album.id, { page: 1, per_page: 2 }).then((res) => ({
+          album,
+          photos: res.photos || [],
+        }))
+      )
+    );
 
-    const [p1, p2, p3] = await Promise.all([
-      a1 ? getAlbumPhotos(a1, { per_page: 14 }) : Promise.resolve({ photos: [] }),
-      a2 ? getAlbumPhotos(a2, { per_page: 14 }) : Promise.resolve({ photos: [] }),
-      a3 ? getAlbumPhotos(a3, { per_page: 14 }) : Promise.resolve({ photos: [] }),
-    ]);
+    const perAlbumPlates: CarouselPlate[][] = [];
+    for (const result of albumResults) {
+      if (result.status !== "fulfilled") continue;
+      const { album, photos } = result.value;
+      const plates: CarouselPlate[] = photos
+        .slice(0, 2)
+        .filter((p) => Boolean(p.displayUrl))
+        .map((p) => ({
+          id: p.id,
+          title: p.title || album.title || "AMS Performance Archive",
+          discipline: album.title || "Acoustics & Media Society",
+          category: "AMS IIITA ARCHIVE",
+          url: p.displayUrl,
+          width: p.width,
+          height: p.height,
+        }));
+      if (plates.length > 0) {
+        perAlbumPlates.push(plates);
+      }
+    }
 
-    const liveRow1: CarouselPlate[] = (p1.photos || []).map((p) => ({
-      id: p.id,
-      title: p.title || "AMS Performance Archive",
-      discipline: albums[0]?.title || "Acoustics & Media Society",
-      category: "AMS IIITA ARCHIVE",
-      url: p.displayUrl,
-      width: p.width,
-      height: p.height,
-    }));
+    // Round-robin interleave so no two adjacent cards are from the same album
+    const mixedPlates: CarouselPlate[] = [];
+    for (let round = 0; round < 2; round++) {
+      for (const bucket of perAlbumPlates) {
+        if (bucket[round]) {
+          mixedPlates.push(bucket[round]);
+        }
+      }
+    }
 
-    const liveRow2: CarouselPlate[] = (p2.photos || []).map((p) => ({
-      id: p.id,
-      title: p.title || "AMS Performance Archive",
-      discipline: albums[1]?.title || "Acoustics & Media Society",
-      category: "AMS IIITA ARCHIVE",
-      url: p.displayUrl,
-      width: p.width,
-      height: p.height,
-    }));
-
-    const liveRow3: CarouselPlate[] = (p3.photos || []).map((p) => ({
-      id: p.id,
-      title: p.title || "AMS Performance Archive",
-      discipline: albums[2]?.title || "Acoustics & Media Society",
-      category: "AMS IIITA ARCHIVE",
-      url: p.displayUrl,
-      width: p.width,
-      height: p.height,
-    }));
+    // Distribute interleaved plates evenly across the 3 revolving rows
+    const liveRow1: CarouselPlate[] = [];
+    const liveRow2: CarouselPlate[] = [];
+    const liveRow3: CarouselPlate[] = [];
+    mixedPlates.forEach((plate, idx) => {
+      if (idx % 3 === 0) liveRow1.push(plate);
+      else if (idx % 3 === 1) liveRow2.push(plate);
+      else liveRow3.push(plate);
+    });
 
     return {
       row1: liveRow1.length > 0 ? liveRow1 : config.row1Photos,
@@ -587,8 +598,67 @@ export async function getPhotostreamWithFallback(
     };
   }
 
-  // Live Flickr photostream via search
+  // Live Flickr photostream:
+  // - When searching with `text`, query Flickr search directly.
+  // - Otherwise, sample 2-3 photos from each recent available album for visual variety.
   try {
+    if (!query.text) {
+      const albumsPerPage = Math.max(8, Math.ceil(per_page / 3));
+      const albumsRes = await getAlbums({ page, per_page: albumsPerPage });
+      const recentAlbums = albumsRes.albums || [];
+
+      if (recentAlbums.length > 0) {
+        const albumResults = await Promise.allSettled(
+          recentAlbums.map((album) =>
+            getAlbumPhotos(album.id, { page: 1, per_page: 3 }).then((res) => ({
+              album,
+              photos: res.photos || [],
+            }))
+          )
+        );
+
+        const buckets: TrimmedPhoto[][] = [];
+        for (const result of albumResults) {
+          if (result.status !== "fulfilled") continue;
+          const { album, photos } = result.value;
+          const bucket: TrimmedPhoto[] = [];
+          for (const photo of photos.slice(0, 3)) {
+            if (!photo.displayUrl) continue;
+            const cleanTitle =
+              photo.title && photo.title.trim().length > 0 && !/^(IMG|DSC|_DSC|PXL)/i.test(photo.title.trim())
+                ? `${photo.title.trim()} (${album.title})`
+                : album.title;
+            bucket.push({
+              ...photo,
+              title: cleanTitle,
+            });
+          }
+          if (bucket.length > 0) buckets.push(bucket);
+        }
+
+        // Round-robin interleave so photos from the same album never cluster together
+        const sampledPhotos: TrimmedPhoto[] = [];
+        for (let round = 0; round < 3; round++) {
+          for (const bucket of buckets) {
+            if (bucket[round]) {
+              sampledPhotos.push(bucket[round]);
+              if (sampledPhotos.length >= per_page) break;
+            }
+          }
+          if (sampledPhotos.length >= per_page) break;
+        }
+
+        if (sampledPhotos.length > 0) {
+          return {
+            photos: sampledPhotos,
+            total: albumsRes.total ? albumsRes.total * 3 : sampledPhotos.length,
+            page,
+            isLiveFlickr: true,
+          };
+        }
+      }
+    }
+
     const livePhotos = await searchLiveFlickrPhotos({
       page,
       per_page,
@@ -604,7 +674,7 @@ export async function getPhotostreamWithFallback(
       };
     }
   } catch (err) {
-    console.warn("[FlickrClient] Photostream search failed, serving reserve plates:", err);
+    console.warn("[FlickrClient] Photostream fetch failed, serving reserve plates:", err);
   }
 
   // Fallback to reserve plates

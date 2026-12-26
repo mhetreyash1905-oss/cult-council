@@ -149,7 +149,6 @@ export function HowWeWorkSection({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 border-b border-stone-300 pb-10">
         <div className="space-y-4 max-w-3xl">
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink-faint">
-            <span className="w-2 h-2 rounded-full bg-amber-600 animate-pulse" />
             <span>{sectionNumber} // OPERATIONAL BLUEPRINT</span>
             <span className="text-stone-400">//</span>
             <span className="text-stone-600">FOUR-TIER GOVERNANCE</span>
@@ -220,7 +219,6 @@ export function HowWeWorkSection({
                   {tier.points.map((pt, pIdx) => (
                     <div key={pIdx} className="space-y-1">
                       <div className="flex items-center gap-1.5 font-sans font-bold text-xs text-ink uppercase tracking-wider">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-700 shrink-0" />
                         <span>{pt.label}</span>
                       </div>
                       <p className="text-xs text-ink-muted leading-relaxed pl-3 border-l border-stone-200">
@@ -229,12 +227,6 @@ export function HowWeWorkSection({
                     </div>
                   ))}
                 </div>
-              </div>
-
-              {/* Bottom Subtle Status Bar */}
-              <div className="pt-6 mt-6 border-t border-stone-200/80 flex items-center justify-between font-mono text-[10px] uppercase text-ink-faint">
-                <span>STAGE {tier.step} // 04</span>
-                <span className="text-amber-800 font-semibold">VERIFIED</span>
               </div>
             </div>
           );

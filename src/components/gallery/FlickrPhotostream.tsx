@@ -230,7 +230,6 @@ export default function FlickrPhotostream({
           {/* Left: Stream Info */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
               <span className="font-mono text-xs font-bold text-ink uppercase tracking-wider">
                 {isLiveFlickr ? "FLICKR PHOTOSTREAM" : "ARCHIVAL PHOTOSTREAM"}
               </span>

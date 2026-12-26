@@ -48,12 +48,11 @@ export default async function HomePage() {
       {/* 2.5 Event Timeline Section */}
       <EventTimelineSection />
 
-      {/* 3. Chapter 02: Flagship Exhibition (Effervescence & Rangoli) */}
+      {/* 3. Chapter 02: Flagship Exhibition (Effervescence) */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Editorial Section Header */}
         <div className="border-b border-stone-300/80 pb-3 mb-10 flex items-center justify-between font-mono text-xs uppercase tracking-widest text-ink-faint">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-600" />
             <span>CAMPUS FESTIVALS</span>
           </div>
           <span>ANNUAL CALENDAR</span>
@@ -89,30 +88,44 @@ export default async function HomePage() {
               {/* Key Quick Metrics Bar */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-stone-300/80 font-mono text-xs">
                 <div>
-                  <span className="text-[10px] text-ink-faint block uppercase tracking-wider">ANNUAL DATES</span>
+                  <span className="text-[10px] text-ink-faint block uppercase tracking-wider">TYPICAL DATES</span>
                   <span className="font-serif text-sm sm:text-base font-bold text-ink">
-                    February 2027
+                    Mid-October (3–4 Days)
                   </span>
                 </div>
                 <div>
                   <span className="text-[10px] text-ink-faint block uppercase tracking-wider">FOOTFALL</span>
                   <span className="font-serif text-sm sm:text-base font-bold text-ink">
-                    2,500+ Guests
+                    25,000+ Attendees
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-ink-faint block uppercase tracking-wider">CAMPUSES</span>
+                  <span className="text-[10px] text-ink-faint block uppercase tracking-wider">PARTICIPATION</span>
                   <span className="font-serif text-sm sm:text-base font-bold text-ink">
-                    120+ Delegations
+                    120+ Colleges
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-ink-faint block uppercase tracking-wider">PRIMARY STAGE</span>
+                  <span className="text-[10px] text-ink-faint block uppercase tracking-wider">FLAGSHIP NIGHTS</span>
                   <span className="font-serif text-sm sm:text-base font-bold text-ink truncate block">
-                    Arena &amp; OAT
+                    Pro-Nights &amp; OAT
                   </span>
                 </div>
               </div>
+
+              {/* Flagship Competitions */}
+              {nextFest.highlights && nextFest.highlights.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {nextFest.highlights.map((item: string) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1 rounded-full bg-white/80 border border-stone-300/80 font-mono text-[10px] uppercase tracking-wider text-stone-700"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -151,7 +164,7 @@ export default async function HomePage() {
                   {/* Top Badges */}
                   <div className="absolute top-3 inset-x-3 flex items-center justify-between text-white font-mono text-[10px] uppercase tracking-wider">
                     <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20">
-                      FEBRUARY 2027
+                      MID-OCTOBER • 3–4 DAYS
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-amber-400 text-ink font-bold shadow-xs">
                       FLAGSHIP ARENA
@@ -160,10 +173,6 @@ export default async function HomePage() {
 
                   {/* Bottom Caption & Live Tag */}
                   <div className="absolute bottom-3 inset-x-3 text-white">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-amber-300 mb-0.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
-                      <span>THE ARENA GROUND // 2,500+ CAPACITY</span>
-                    </div>
                     <p className="font-serif text-xs sm:text-sm text-stone-200 line-clamp-1">
                       Thousands gathered under the main stage floodlights.
                     </p>
@@ -171,7 +180,7 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              {/* Secondary Inset Card: Spring Preview of Rangoli */}
+              {/* Secondary Inset Card: Previous Edition Effervescence '26 (Rangrez) */}
               <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-stone-300/80 shadow-xs flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center shrink-0 border border-amber-500/20">
@@ -179,10 +188,10 @@ export default async function HomePage() {
                   </div>
                   <div className="min-w-0">
                     <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink-faint truncate">
-                      SPRING FESTIVAL // MARCH 2026
+                      PREVIOUS EDITION // 2026
                     </div>
                     <div className="font-serif text-sm font-bold text-ink truncate">
-                      Rangoli Cultural Festival &apos;26
+                      Effervescence &apos;26 — Rangrez
                     </div>
                   </div>
                 </div>

@@ -81,7 +81,6 @@ export function HeroPinned({ societies }: HeroPinnedProps) {
         {/* Top Editorial Ticker Bar */}
         <div className="relative z-30 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 flex items-center justify-between border-b border-stone-300/70 pb-4">
           <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-ink" />
             <span className="font-mono text-xs uppercase tracking-widest text-ink font-semibold">
               IIIT ALLAHABAD // CULTURAL ARCHIVE
             </span>

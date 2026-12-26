@@ -263,15 +263,9 @@ export function CinematicAboutSection() {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between border-b border-stone-100 pb-2.5">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: item.accent }}
-                      />
-                      <span className="font-mono text-xs font-bold text-ink">
-                        {item.num} // {item.name}
-                      </span>
-                    </div>
+                    <span className="font-mono text-lg sm:text-xl font-bold tracking-tight text-ink">
+                      {item.name}
+                    </span>
                     <Icon
                       className="w-4 h-4 transition-transform group-hover:scale-110"
                       style={{ color: item.accent }}

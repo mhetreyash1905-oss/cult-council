@@ -36,11 +36,11 @@ export function A24SmoothHeroStage({
       } else if (w < 768) {
         setDimensions({ pushX: 110, nameShiftX: 50, isMobile: true, width: w });
       } else if (w < 1024) {
-        setDimensions({ pushX: 250, nameShiftX: 110, isMobile: false, width: w });
+        setDimensions({ pushX: 165, nameShiftX: 110, isMobile: false, width: w });
       } else if (w < 1366) {
-        setDimensions({ pushX: 350, nameShiftX: 150, isMobile: false, width: w });
+        setDimensions({ pushX: 205, nameShiftX: 150, isMobile: false, width: w });
       } else {
-        setDimensions({ pushX: 420, nameShiftX: 180, isMobile: false, width: w });
+        setDimensions({ pushX: 290, nameShiftX: 180, isMobile: false, width: w });
       }
     };
 
@@ -85,8 +85,8 @@ export function A24SmoothHeroStage({
           const isLongName =
             displayName.length > 9 || soc.slug === "rangtarangini" || isAms;
 
-          // Extra rightward shift for clapboard and camera (Thunderbolt AMS) to provide 100% clearance for long names
-          const itemBonus = (isClapboard || isAms) ? (isMobile ? 40 : width < 1366 ? 85 : 125) : 0;
+          // Extra rightward shift for clapboard and camera (Thunderbolt AMS) while keeping clearance from the right-edge ladder
+          const itemBonus = (isClapboard || isAms) ? (isMobile ? 35 : width < 1366 ? 45 : 65) : 0;
           const itemPushX = pushX + itemBonus;
 
           // Extra leftward shift for long watermark names (e.g. THUNDERBOLT AMS, RANGTARANGINI)
@@ -151,7 +151,7 @@ export function A24SmoothHeroStage({
             // Full society name emerges from behind the icon towards the left (-itemNameShiftX)
             nameX = -easePush * itemNameShiftX;
             nameY = 0;
-            nameOpacity = easePush * 0.14;
+            nameOpacity = easePush * 0.42;
             nameScale = 0.88 + 0.12 * easePush;
           } else if (rawDelta >= -0.35) {
             // PHASE 3: Dwell (-0.35 <= rawDelta < 0)
@@ -163,7 +163,7 @@ export function A24SmoothHeroStage({
 
             nameX = -itemNameShiftX;
             nameY = 0;
-            nameOpacity = 0.14;
+            nameOpacity = 0.42;
             nameScale = 1;
           } else {
             // PHASE 4: Exit towards EXTREME LEFT (-0.65 <= rawDelta < -0.35)
@@ -180,7 +180,7 @@ export function A24SmoothHeroStage({
 
             nameX = -itemNameShiftX - easeExit * (isMobile ? 350 : 700);
             nameY = easeExit * (isMobile ? 40 : 80);
-            nameOpacity = Math.max(0, 0.14 * (1 - exitRatio * 1.4));
+            nameOpacity = Math.max(0, 0.42 * (1 - exitRatio * 1.4));
             nameScale = Math.max(0.7, 1 - exitRatio * 0.3);
 
             rowX = 0;
@@ -211,7 +211,7 @@ export function A24SmoothHeroStage({
                 }`}
                 style={{
                   transform: `translate3d(${nameX.toFixed(1)}px, ${nameY.toFixed(1)}px, 0px) scale(${nameScale.toFixed(3)})`,
-                  opacity: Math.min(0.25, Math.max(0, nameOpacity)),
+                  opacity: Math.min(0.5, Math.max(0, nameOpacity)),
                   willChange: "transform, opacity",
                 }}
               >

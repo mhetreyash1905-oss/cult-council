@@ -39,7 +39,6 @@ export default function AlbumExhibitionClient({ album }: AlbumExhibitionClientPr
         </div>
 
         <div className="flex items-center gap-2 font-mono text-xs text-ink-muted">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span>{album.isLiveFlickr ? "Live Flickr Repository" : "Curated High-Res Archive"}</span>
         </div>
       </div>

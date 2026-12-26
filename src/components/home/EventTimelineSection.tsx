@@ -479,7 +479,6 @@ export default function EventTimelineSection() {
                             <div className="space-y-2.5">
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
-                                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: evt.accentColor }} />
                                   <span className="font-semibold text-ink">{evt.societyName}</span>
                                   <span>•</span>
                                   <span className="font-medium text-amber-800">{evt.category}</span>
@@ -593,6 +592,13 @@ export default function EventTimelineSection() {
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
+              href="/events/suggest"
+              className="px-6 py-3 rounded-full bg-white text-ink border border-stone-300 hover:border-ink hover:bg-stone-50 font-mono text-xs uppercase tracking-widest font-semibold transition-colors shadow-xs flex items-center gap-2"
+            >
+              <Sparkles className="w-4 h-4 text-amber-700" />
+              <span>Suggest an Event</span>
+            </Link>
+            <Link
               href="/events"
               className="px-6 py-3 rounded-full bg-ink text-[#FAF8F5] font-mono text-xs uppercase tracking-widest font-semibold hover:bg-stone-800 transition-colors shadow-xs flex items-center gap-2"
             >
@@ -617,7 +623,6 @@ export default function EventTimelineSection() {
               {/* Modal Top Header with Barcode & Close Button */}
               <div className="flex items-center justify-between border-b border-stone-200/90 pb-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: selectedEvent.accentColor }} />
                   <span className="font-mono text-xs uppercase tracking-widest text-ink font-bold">
                     EVENT PASS #{selectedEvent.passCode}
                   </span>

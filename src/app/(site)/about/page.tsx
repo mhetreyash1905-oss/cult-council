@@ -195,7 +195,7 @@ export default function AboutPage() {
                 href="/fests"
                 className="w-full flex items-center justify-center gap-2 py-2.5 bg-ink text-canvas font-mono text-xs uppercase tracking-widest hover:bg-stone-800 transition-colors rounded"
               >
-                <span>Explore Effervescence &apos;26</span>
+                <span>Explore Effervescence &apos;27</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -252,10 +252,7 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-stone-200 flex items-center justify-between">
-                  <span className="text-xs font-mono text-ink-faint">
-                    Lead: {soc.leads[0]?.name}
-                  </span>
+                <div className="pt-6 mt-6 border-t border-stone-200 flex items-center justify-end">
                   <Link
                     href={`/societies/${soc.slug}`}
                     className="font-mono text-xs uppercase tracking-wider text-ink font-semibold hover:text-stone-600 flex items-center gap-1"

@@ -39,10 +39,6 @@ export function A24HeroOverlay({
             >
               {/* Category Eyebrow */}
               <div className="flex items-center gap-2 mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
-                <span
-                  className="w-2 h-2 rounded-full transition-colors duration-300"
-                  style={{ backgroundColor: society.accentColor || "#1C1917" }}
-                />
                 <span className="font-semibold text-ink">
                   {society.category}
                 </span>
@@ -126,7 +122,7 @@ export function A24HeroOverlay({
                     </div>
 
                     {/* 4. INSTAGRAM */}
-                    <div className="grid grid-cols-12 py-1.5 border-b border-stone-200/80 items-center">
+                    <div className="grid grid-cols-12 py-1.5 border-b border-stone-300/90 items-center">
                       <span className="col-span-4 text-[10px] uppercase tracking-wider text-ink-faint">
                         INSTAGRAM
                       </span>
@@ -138,16 +134,6 @@ export function A24HeroOverlay({
                       >
                         {instagramHandle}
                       </a>
-                    </div>
-
-                    {/* 5. ABOUT THE SOCIETY */}
-                    <div className="py-2 border-b border-stone-300/90">
-                      <span className="block text-[10px] uppercase tracking-wider text-ink-faint mb-1">
-                        ABOUT THE SOCIETY
-                      </span>
-                      <p className="font-serif text-xs text-stone-700 leading-snug italic line-clamp-2">
-                        &ldquo;{society.description || society.tagline}&rdquo;
-                      </p>
                     </div>
                   </div>
                 );
@@ -176,8 +162,29 @@ export function A24HeroOverlay({
         </div>
       </header>
 
-      {/* Right Side: The Minimalist A24 Vertical Societies Ladder Rail (Shifted Downwards) */}
-      <div className="pointer-events-auto hidden md:flex absolute right-6 sm:right-8 lg:right-12 bottom-20 sm:bottom-24 lg:bottom-28 z-30">
+      {/* Left Side (Below Society Name): About the Society Description */}
+      <div className="pointer-events-auto hidden md:block absolute left-6 sm:left-10 lg:left-12 bottom-28 lg:bottom-32 max-w-xs sm:max-w-sm lg:max-w-md z-30">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={society.slug + "-about"}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="py-2 border-t border-b border-stone-300/90"
+          >
+            <span className="block font-mono text-[10px] uppercase tracking-wider text-ink-faint mb-1">
+              ABOUT THE SOCIETY
+            </span>
+            <p className="font-serif text-xs text-stone-700 leading-snug italic line-clamp-3">
+              &ldquo;{society.description || society.tagline}&rdquo;
+            </p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Right Side: Minimalist Vertical Societies Ladder Rail */}
+      <div className="pointer-events-auto hidden md:flex absolute right-4 sm:right-5 lg:right-6 top-1/2 -translate-y-1/2 z-30">
         <SocietyIndex
           societies={societies}
           activeIndex={activeIndex}

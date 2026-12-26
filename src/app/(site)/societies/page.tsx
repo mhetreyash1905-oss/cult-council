@@ -52,10 +52,6 @@ export default async function SocietiesPage() {
               {/* Top Hairline Header */}
               <div className="p-8 sm:p-10 pb-4 border-b border-stone-300/80 flex items-center justify-between font-mono text-xs uppercase tracking-widest text-ink-muted">
                 <div className="flex items-center gap-2">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full"
-                    style={{ backgroundColor: society.accentColor }}
-                  />
                   <span className="font-bold text-ink">
                     SOCIETY 0{idx + 1}
                   </span>
@@ -99,12 +95,11 @@ export default async function SocietiesPage() {
                 {/* Society Overview Row */}
                 <div className="grid grid-cols-2 gap-4 pt-4 border-t border-stone-300/70 text-xs font-mono">
                   <div>
-                    <span className="text-[10px] text-ink-faint uppercase block">Leadership</span>
-                    <span className="font-serif text-sm font-semibold text-ink">
-                      {society.leads?.[0]?.name || "Student Head"}
-                    </span>
-                    <span className="block text-[11px] text-ink-muted">
-                      {society.leads?.[0]?.role || "Society Head"}
+                    <span className="text-[10px] text-ink-faint uppercase block">Coordinators</span>
+                    <span className="font-serif text-sm font-semibold text-ink leading-snug block">
+                      {society.leads && society.leads.length > 0
+                        ? society.leads.map((lead: { name: string }) => lead.name).join(", ")
+                        : "Student Coordinators"}
                     </span>
                   </div>
 
