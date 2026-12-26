@@ -518,6 +518,20 @@ export async function getAlbumPhotosWithFallback(
 ): Promise<GalleryAlbumPhotosResult | null> {
   const enriched = FALLBACK_ALBUMS.find((a) => a.id === albumId);
 
+  // Local curated fallback albums do not exist on Flickr; serve them directly to avoid noisy upstream 404s
+  if (enriched) {
+    const fallback = getFallbackAlbumPhotosResponse(albumId, query.page || 1, query.per_page || 20);
+    if (fallback) {
+      return {
+        ...fallback,
+        isLiveFlickr: false,
+        curator: enriched.curator,
+        category: enriched.category,
+        description: enriched.description,
+      };
+    }
+  }
+
   // If emergency kill switch is active, immediately serve fallback without contacting Flickr
   if (isFlickrKilled()) {
     const fallback = getFallbackAlbumPhotosResponse(albumId, query.page || 1, query.per_page || 20);

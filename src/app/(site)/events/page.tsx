@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { getAllEvents, getAllSocieties } from "@/lib/societies";
+import { getAllSocieties } from "@/lib/societies";
+import { getTimelineEvents } from "@/lib/adminData";
 import { Calendar, MapPin, Clock, ArrowUpRight, Sparkles } from "lucide-react";
 
 export const metadata = {
@@ -14,7 +15,7 @@ export default async function EventsPage({
 }: {
   searchParams?: { society?: string };
 }) {
-  const allEvents = await getAllEvents();
+  const allEvents = getTimelineEvents();
   const societies = await getAllSocieties();
 
   const selectedSociety = searchParams?.society;
