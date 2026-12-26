@@ -96,7 +96,7 @@ export default async function HomePage() {
                 <div>
                   <span className="text-[10px] text-ink-faint block uppercase tracking-wider">FOOTFALL</span>
                   <span className="font-serif text-sm sm:text-base font-bold text-ink">
-                    25,000+ Attendees
+                    12,000+ Attendees
                   </span>
                 </div>
                 <div>

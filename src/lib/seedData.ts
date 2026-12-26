@@ -164,7 +164,7 @@ export const initialFests = [
     name: "Effervescence",
     edition: "2027",
     theme: "Noor-e-Raat (Arabian Nights)",
-    description: "Effervescence is the annual flagship cultural festival of IIIT Allahabad and one of North India's largest college fests, drawing 21,000–30,000+ attendees and 120+ college delegations over 3–4 days of competitions, arts, and celebrity pro-nights.",
+    description: "Effervescence is the annual flagship cultural festival of IIIT Allahabad and one of North India's largest college fests, drawing 12,000+ attendees and 120+ college delegations over 3–4 days of competitions, arts, and celebrity pro-nights.",
     startDate: new Date("2027-02-12"),
     endDate: new Date("2027-02-15"),
     coverImage: "/fests/effervescence.jpg",
@@ -217,7 +217,7 @@ export const councilDetails = {
     societiesCount: 6,
     annualEvents: 75,
     activePerformers: 320,
-    festFootfall: "25,000+",
+    festFootfall: "12,000+",
   },
   venues: [
     {

@@ -79,7 +79,7 @@ export default async function FestsPage() {
 
               <div>
                 <span className="text-stone-400 block uppercase">FOOTFALL</span>
-                <span className="font-serif text-base font-bold text-canvas">25,000+ Attendees</span>
+                <span className="font-serif text-base font-bold text-canvas">12,000+ Attendees</span>
               </div>
 
               <div>
