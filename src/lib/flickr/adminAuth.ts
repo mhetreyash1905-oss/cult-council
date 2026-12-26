@@ -9,7 +9,7 @@ const TOKEN_MAX_AGE_SECONDS = 8 * 60 * 60; // 8 hours
  * Resolves the admin passkey from environment or uses a fallback in development.
  */
 export function getAdminPasskey(): string {
-  return process.env.FLICKR_ADMIN_PASSKEY || "iiita-cultural-council-2026";
+  return process.env.FLICKR_ADMIN_PASSKEY || "";
 }
 
 /**
@@ -29,6 +29,9 @@ export function verifyAdminPasskey(providedPasskey: string): boolean {
   }
 
   const expectedPasskey = getAdminPasskey();
+  if (!expectedPasskey) {
+    return false;
+  }
 
   // Hash both with sha256 to guarantee identical buffer lengths before timingSafeEqual
   const providedHash = crypto.createHash("sha256").update(providedPasskey.trim()).digest();

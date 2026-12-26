@@ -53,7 +53,9 @@ export default async function GalleryPage() {
             </div>
 
             <div className="font-mono text-xs text-ink-faint flex flex-col items-start lg:items-end gap-1">
-              <span>Archive: 217,620+ Photographs • 968 Albums</span>
+              <span>
+                Archive: 217,620+ Photographs • {(albumsData.total || albumsData.albums.length).toLocaleString()} Albums
+              </span>
             </div>
           </div>
         </div>

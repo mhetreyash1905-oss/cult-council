@@ -638,7 +638,7 @@ export default function AdminPortalClient() {
         </button>
 
         <Link
-          href="/admin/flickr-control"
+          href="/godmodelol/flickr-control"
           className="py-3 px-3 sm:px-4 font-mono text-xs uppercase tracking-wider text-stone-400 hover:text-stone-200 border-b-2 border-transparent transition-all flex items-center gap-1.5 whitespace-nowrap ml-auto"
         >
           <Camera className="w-3.5 h-3.5 text-sky-400" />
@@ -719,7 +719,7 @@ export default function AdminPortalClient() {
 
               {/* Card 4: Flickr Media Terminal */}
               <Link
-                href="/admin/flickr-control"
+                href="/godmodelol/flickr-control"
                 className="bg-stone-900 border border-stone-800 hover:border-amber-500/40 rounded-2xl p-6 space-y-3 transition-all shadow-md group block"
               >
                 <div className="flex items-center justify-between text-stone-400">

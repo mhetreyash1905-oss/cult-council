@@ -185,7 +185,7 @@ const INITIAL_TIMELINE_EVENTS: TimelineEvent[] = [
     time: "4-Day Monumental Spectacle",
     venue: "Main Football Grounds & Campus Amphitheatres",
     status: "HEADLINE FESTIVAL",
-    description: "North India's premier collegiate cultural extravaganza. 4 days of celebrity pro-nights, 75+ intercollegiate battles, and 15,000+ festival footfall.",
+    description: "North India's premier collegiate cultural extravaganza. 4 days of celebrity pro-nights, 75+ intercollegiate battles, and 25,000+ festival footfall.",
     accentColor: "#D97706",
     edition: "Edition 22",
     passCode: "CC-EFF-2701",
@@ -219,7 +219,7 @@ const INITIAL_TIMELINE_EVENTS: TimelineEvent[] = [
 const INITIAL_COUNTDOWN_CONFIG: CountdownConfig = {
   festivalName: "Effervescence '27",
   edition: "Edition 22",
-  theme: "Echoes of Eternity",
+  theme: "Noor-e-Raat (Arabian Nights)",
   targetDate: "2027-02-18T00:00:00.000Z",
   headerTag: "ANNUAL CULTURAL FESTIVAL",
   subtitleTag: "EFFERVESCENCE '27",

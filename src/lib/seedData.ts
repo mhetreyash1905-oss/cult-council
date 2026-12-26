@@ -217,7 +217,7 @@ export const councilDetails = {
     societiesCount: 6,
     annualEvents: 75,
     activePerformers: 320,
-    festFootfall: "15,000+",
+    festFootfall: "25,000+",
   },
   venues: [
     {

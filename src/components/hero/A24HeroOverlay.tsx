@@ -235,10 +235,6 @@ export function A24HeroOverlay({
               transition={{ duration: 0.18, ease: "easeOut" }}
               className="space-y-1"
             >
-              <div className="font-mono text-[9px] uppercase tracking-[0.25em] text-ink-faint font-semibold">
-                ABOUT THE SOCIETY
-              </div>
-
               <p className="font-serif italic text-sm sm:text-base text-ink leading-tight max-w-xs sm:max-w-sm">
                 &ldquo;{society.tagline || society.description}&rdquo;
               </p>

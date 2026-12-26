@@ -624,10 +624,13 @@ export async function getPhotostreamWithFallback(
           const bucket: TrimmedPhoto[] = [];
           for (const photo of photos.slice(0, 3)) {
             if (!photo.displayUrl) continue;
-            const cleanTitle =
-              photo.title && photo.title.trim().length > 0 && !/^(IMG|DSC|_DSC|PXL)/i.test(photo.title.trim())
-                ? `${photo.title.trim()} (${album.title})`
-                : album.title;
+            const trimmed = (photo.title || "").trim();
+            const isRawFilename =
+              !trimmed ||
+              /^(IMG|DSC|_DSC|PXL|SAM|DJI|MVI|GOPR|1V6A|SNY|DSCN|R\d|C\d|[_A-Z0-9]{2,5}\d{3,})/i.test(trimmed);
+            const cleanTitle = isRawFilename
+              ? album.title
+              : `${trimmed} (${album.title})`;
             bucket.push({
               ...photo,
               title: cleanTitle,
