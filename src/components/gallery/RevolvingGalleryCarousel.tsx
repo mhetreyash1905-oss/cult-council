@@ -143,9 +143,9 @@ export default function RevolvingGalleryCarousel({
 
       {/* 3-ROW REVOLVING CAROUSEL CONTAINER */}
       <div className="relative w-full space-y-2.5 sm:space-y-3">
-        {/* Left & Right Soft Vignette Fade Masks */}
-        <div className="absolute top-0 bottom-0 left-0 w-16 sm:w-36 z-20 pointer-events-none bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/80 to-transparent" />
-        <div className="absolute top-0 bottom-0 right-0 w-16 sm:w-36 z-20 pointer-events-none bg-gradient-to-l from-[#FAF8F5] via-[#FAF8F5]/80 to-transparent" />
+        {/* Left & Right Subtle Edge Fade Masks */}
+        <div className="absolute top-0 bottom-0 left-0 w-6 sm:w-12 z-20 pointer-events-none bg-gradient-to-r from-[#FAF8F5]/60 to-transparent" />
+        <div className="absolute top-0 bottom-0 right-0 w-6 sm:w-12 z-20 pointer-events-none bg-gradient-to-l from-[#FAF8F5]/60 to-transparent" />
 
         {/* --- ROW 1 (Revolves Left: Concerts, Music & Main Stage) --- */}
         <div className="overflow-hidden flex w-full">

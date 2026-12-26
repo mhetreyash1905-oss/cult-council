@@ -99,15 +99,20 @@ export function transformAlbumsList(raw: any): TrimmedAlbumsResponse {
   };
 }
 
+// Flickr photo IDs explicitly excluded from display across the site
+const BLOCKED_PHOTO_IDS = new Set<string>([
+  "55611922056",
+]);
+
 export function transformAlbumPhotos(albumId: string, raw: any): TrimmedAlbumPhotosResponse {
   const photoset = raw?.photoset;
   if (!photoset) {
     throw new Error("Invalid photoset photos structure received");
   }
 
-  const rawPhotos: RawFlickrPhotoItem[] = Array.isArray(photoset.photo)
-    ? photoset.photo
-    : [];
+  const rawPhotos: RawFlickrPhotoItem[] = (
+    Array.isArray(photoset.photo) ? photoset.photo : []
+  ).filter((photo: RawFlickrPhotoItem) => !BLOCKED_PHOTO_IDS.has(String(photo.id)));
 
   const photos: TrimmedPhoto[] = rawPhotos.map((photo) => {
     const server = photo.server || "65535";
