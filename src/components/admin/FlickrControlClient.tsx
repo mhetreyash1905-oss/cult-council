@@ -89,7 +89,6 @@ interface FlickrStatusData {
     defaultTTLSeconds: number;
   };
   environment: string;
-  usingDefaultPasskey: boolean;
 }
 
 export default function FlickrControlClient() {

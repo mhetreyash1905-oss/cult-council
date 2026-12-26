@@ -15,7 +15,7 @@ export default async function EventsPage({
 }: {
   searchParams?: { society?: string };
 }) {
-  const allEvents = getTimelineEvents();
+  const allEvents = await getTimelineEvents();
   const societies = await getAllSocieties();
 
   const selectedSociety = searchParams?.society;

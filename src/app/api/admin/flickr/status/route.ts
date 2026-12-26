@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAdminAuthenticated, getAdminPasskey } from "@/lib/flickr/adminAuth";
+import { isAdminAuthenticated } from "@/lib/flickr/adminAuth";
 import { getFlickrControlState } from "@/lib/flickr/killSwitch";
 import { getGalleryCacheStats } from "@/lib/flickr/client";
 
@@ -40,7 +40,6 @@ export async function GET(req: NextRequest) {
       },
       cacheStats,
       environment: process.env.NODE_ENV || "development",
-      usingDefaultPasskey: getAdminPasskey() === "iiita-cultural-council-2026",
     },
     {
       status: 200,

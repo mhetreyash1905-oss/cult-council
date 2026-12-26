@@ -265,7 +265,7 @@ export default function EventTimelineSection() {
 
             <div className="space-y-12 sm:space-y-16">
               <AnimatePresence mode="popLayout">
-                {filteredEvents.slice(0, 10).map((evt, index) => {
+                {filteredEvents.slice(0, 7).map((evt, index) => {
                   const isEven = index % 2 === 0;
                   const Icon = getCategoryIcon(evt.category);
                   const isSaved = savedEventIds.includes(evt.id);
@@ -446,10 +446,10 @@ export default function EventTimelineSection() {
               </AnimatePresence>
             </div>
 
-            {filteredEvents.length > 10 && (
+            {filteredEvents.length > 7 && (
               <div className="relative -mt-24 pt-28 pb-6 flex flex-col items-center justify-end bg-gradient-to-t from-[#FAF8F5] via-[#FAF8F5]/90 to-transparent backdrop-blur-[2px] z-30">
                 <p className="font-mono text-[11px] uppercase tracking-widest text-stone-500 mb-3">
-                  Showing 10 of {filteredEvents.length} events
+                  Showing 7 of {filteredEvents.length} events
                 </p>
                 <Link
                   href="/events"
