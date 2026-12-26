@@ -85,12 +85,12 @@ export function Footer() {
             </p>
             <div className="pt-2 flex items-center gap-4 text-ink">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/goeffervescence/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 hover:text-stone-600 transition-colors"
               >
-                <span>Instagram</span>
+                <span>@goeffervescence</span>
                 <ArrowUpRight className="w-3 h-3" />
               </a>
               <a

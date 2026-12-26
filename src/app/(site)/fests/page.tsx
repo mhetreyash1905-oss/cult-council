@@ -118,6 +118,15 @@ export default async function FestsPage() {
                 <span>View Full Fest Competitions</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
+              <a
+                href="https://www.instagram.com/goeffervescence/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 px-7 py-4 rounded-full border border-canvas/30 text-canvas font-mono text-xs uppercase tracking-widest hover:bg-canvas/10 transition-all"
+              >
+                <span>@goeffervescence</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
             </div>
           </div>
         </div>
